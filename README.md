@@ -23,7 +23,7 @@ reference = 30; // value is now 30
 - Neither automatically manages ownership. Never dereference a null or dangling pointer or reference.
 - If you allocate with `new`, release with `delete` (`new[]` with `delete[]`). Prefer automatic storage or smart pointers.
 
-[Full example](examples/pointers.cpp)
+[Full example](src/pointers.cpp)
 
 ## 2. Smart pointers
 
@@ -52,7 +52,7 @@ if (auto alive = observer.lock()) {
 - Moving a `unique_ptr` transfers ownership; the source becomes empty.
 - Cycles of owning `shared_ptr` objects can leak memory. Break cycles with a non-owning `weak_ptr`. Check the result of `lock()` before dereferencing.
 
-[Full example](examples/smart_pointers.cpp)
+[Full example](src/smart_pointers.cpp)
 
 ## 3. RAII (Resource Acquisition Is Initialization)
 
@@ -72,7 +72,7 @@ int counter = 0;
 - RAII applies to memory, files, locks and other resources.
 - Do not let exceptions escape destructors. Avoid owning raw resources when an RAII wrapper exists.
 
-[Full example](examples/raii.cpp)
+[Full example](src/raii.cpp)
 
 ## 4. Encapsulation
 
@@ -99,7 +99,7 @@ private:
 - Keep internal state private and expose operations that preserve valid state.
 - A public setter for every field can defeat encapsulation. Define only the operations callers need.
 
-[Full example](examples/encapsulation.cpp)
+[Full example](src/encapsulation.cpp)
 
 ## 5. Abstraction
 
@@ -118,7 +118,7 @@ A caller only needs to know that a shape has an area. A rectangle and a circle c
 - An abstract class cannot be instantiated. A derived class becomes concrete when it implements all required pure virtual functions.
 - When deleting derived objects through a base pointer, the base needs a virtual destructor.
 
-[Full example](examples/abstraction.cpp)
+[Full example](src/abstraction.cpp)
 
 ## 6. Inheritance
 
@@ -139,7 +139,7 @@ A dog is an animal and inherits the accessible behavior of `Animal`.
 - Prefer composition for a **has-a** relationship, such as a car having an engine.
 - Avoid deep class hierarchies just to reuse code.
 
-[Full example](examples/inheritance.cpp)
+[Full example](src/inheritance.cpp)
 
 ## 7. Polymorphism
 
@@ -162,7 +162,7 @@ Here, `speak()` is a virtual function. The implementation is selected at runtime
 - Pass polymorphic objects by reference or pointer. Copying a derived object into a concrete base object slices off its derived part.
 - C++ also supports compile-time polymorphism through templates and overloading.
 
-[Full example](examples/polymorphism.cpp)
+[Full example](src/polymorphism.cpp)
 
 ## 8. RTTI (Run-Time Type Information)
 
@@ -181,7 +181,7 @@ bool is_dog = typeid(*animal) == typeid(Dog);
 - `dynamic_cast` can succeed for a subclass of `Dog`; `typeid` checks the exact dynamic type here. For a polymorphic type, `typeid(*animal)` requires a non-null pointer.
 - Prefer virtual functions over repeated type checks when choosing object-specific behavior.
 
-[Full example](examples/rtti.cpp)
+[Full example](src/rtti.cpp)
 
 ## References
 
